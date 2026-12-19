@@ -1,0 +1,85 @@
+html, body {
+  overflow: hidden;   /* prevent scrolling */
+  height: 100%;       /* make sure the body takes full height */
+  margin: 0;          /* remove default margins */
+  padding: 0;         /* remove default padding */
+}
+
+body {
+    background: linear-gradient(#ffffff, rgb(199, 227, 255));
+}
+
+.page-wrapper {
+  display: flex;
+  justify-content: center; /* center the main container */
+  align-items: center;     /* vertical center */
+  position: relative;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 1; /* keep it above background */
+}
+
+.right-image {
+  position: absolute;
+  right: 20%;          /* distance from right edge */
+  top: 50%;             /* vertical center */
+  transform: translateY(-50%);
+
+  pointer-events: none;
+
+  filter: blur(2px);
+}
+
+.bottom-link {
+  position: fixed;       /* stays in place even if the page scrolls */
+  bottom: 30px;          /* distance from the bottom */
+  left: 50%;
+  transform: translateX(-50%); /* actually center it */
+  background: linear-gradient(90deg, #D3A323, #2B4A8B);
+  -webkit-background-clip: text; /* this makes the color work idk why*/
+  color: transparent;
+  
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+.button-row {
+  display: flex;
+  gap: 20px; /* space between buttons */
+  overflow: hidden;
+}
+
+.button-img {
+  position: relative;
+  width: 230px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.button-img img {
+  width: 100%;
+  overflow: hidden;
+  height: 100%;
+  object-fit: cover; /* keeps it nice */
+  image-rendering: pixelated;
+}
+
+.button-img span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  color: rgb(0, 0, 0);
+  font-size: 23px;
+  white-space: nowrap;
+  font-weight: bold;
+  pointer-events: none; /* so clicks go through text */
+}
